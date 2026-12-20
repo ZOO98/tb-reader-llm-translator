@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>悦读译</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 316px;
+      margin: 0;
+      padding: 14px;
+      font-family: "Inter", "Segoe UI Variable Text", "Microsoft YaHei UI", sans-serif;
+      font-size: 13px;
+      color: #111827;
+      background: #f6f6f4;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .head img { width: 26px; height: 26px; }
+    .head h1 { margin: 0; font-size: 14px; font-weight: 650; }
+    .sub { font-size: 11.5px; color: #6b7280; }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.085);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .pill {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pill-ok { background: #ecfdf5; color: #059669; }
+    .pill-warn { background: #fef3c7; color: #b45309; }
+    .btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #ffffff;
+      color: #111827;
+      font-size: 12.5px;
+      font-weight: 550;
+      cursor: pointer;
+      margin-top: 7px;
+    }
+    .btn:hover { background: #f3f4f6; }
+    .btn-primary {
+      background: #18181b;
+      border-color: #18181b;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #27272a; }
+    .theme-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .theme-btn {
+      padding: 5px 3px;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #ffffff;
+      font-size: 11px;
+      cursor: pointer;
+      color: #4b5563;
+      font-weight: 500;
+    }
+    .theme-btn.is-active {
+      border-color: #18181b;
+      background: #18181b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .toggle-row input {
+      width: 15px;
+      height: 15px;
+      accent-color: #18181b;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <img src="../icons/icon.svg" alt="" />
+    <div>
+      <h1>悦读译 v2.0</h1>
+      <div class="sub">自动精排 · 反代大模型翻译</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="status-row">
+      <span>反代 API</span>
+      <span id="api-status" class="pill pill-warn">待配置</span>
+    </div>
+    <div id="api-model" class="sub" style="margin-top: 4px; word-break: break-all;">点击下方配置反代地址与 Key</div>
+    <button type="button" id="btn-translate" class="btn btn-primary">译 一键翻译当前邮件 (Alt+T)</button>
+  </div>
+
+  <div class="card">
+    <label class="toggle-row">
+      <span>打开邮件自动精排</span>
+      <input type="checkbox" id="chk-reader" />
+    </label>
+    <div class="theme-row">
+      <button type="button" class="theme-btn" data-theme="editorial">白纸</button>
+      <button type="button" class="theme-btn" data-theme="canvas">画布</button>
+      <button type="button" class="theme-btn" data-theme="paper">暖纸</button>
+      <button type="button" class="theme-btn" data-theme="dark">暗夜</button>
+    </div>
+  </div>
+
+  <button type="button" id="btn-options" class="btn">⚙ 反代 API 与精排详细设置</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

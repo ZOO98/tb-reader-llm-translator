@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "name": "悦读译 · 邮件排版与大模型翻译",
+  "short_name": "悦读译",
+  "version": "2.0.0",
+  "description": "自动美化 Thunderbird 右侧邮件排版（仿 Apple Mail / Notion Mail / Linear 印刷级精排），并支持接入自定义反代大模型 API 一键无框双语翻译为中文。",
+  "author": "ZOO98",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tb-reader-llm-translator@local.dev",
+      "update_url": "https://raw.githubusercontent.com/ZOO98/tb-reader-llm-translator/main/updates.json",
+      "strict_min_version": "128.0",
+      "strict_max_version": "200.*",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "64": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "background": {
+    "scripts": [
+      "shared/defaults.js",
+      "background/background.js"
+    ],
+    "persistent": true
+  },
+  "message_display_action": {
+    "default_icon": "icons/translate.svg",
+    "default_title": "一键翻译为中文 (反代大模型)",
+    "default_label": "翻译中文",
+    "type": "button"
+  },
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "悦读译 · 邮件排版与反代 API 设置",
+    "default_label": "悦读译",
+    "default_popup": "popup/popup.html"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "translate-current-message": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "一键翻译当前邮件为中文"
+    },
+    "toggle-reader-layout": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "切换当前邮件精排阅读"
+    }
+  },
+  "permissions": [
+    "messagesRead",
+    "storage",
+    "menus",
+    "scripting",
+    "tabs",
+    "<all_urls>"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "tb-reader-llm-translator@local.dev": {
+      "updates": [
+        {
+          "version": "2.0.0",
+          "update_link": "https://github.com/ZOO98/tb-reader-llm-translator/releases/download/v2.0.0/tb-reader-llm-translator.xpi",
+          "update_hash": "sha256:96fa61866c74d55bb0475310845438e9b4cfa2026b86254fc4953f5b159127bc",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "128.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

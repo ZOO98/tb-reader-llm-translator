@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>悦读译 · 反代 API 与精排设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../icons/icon.svg" alt="悦读译" class="brand-logo" />
+        <div>
+          <h1>悦读译 <span class="ver-tag">v2.0</span></h1>
+          <p class="subtitle">打开即自动精排右侧邮件（纯文本 / Outlook / Gmail 通用），接入反代大模型一键无框双语翻译</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="save-toast" class="save-toast" aria-live="polite"></span>
+        <button type="button" id="btn-save" class="btn btn-primary">保存设置</button>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Left Column: API & Translation -->
+      <div class="col-main">
+        <section class="card">
+          <div class="card-head">
+            <h2>反代大模型 API</h2>
+            <p class="card-desc">Key 与配置仅存于本机 Thunderbird，直连你的反代端点，不经过任何第三方中转。</p>
+          </div>
+
+          <div class="form-row">
+            <label for="apiFormat">接口协议</label>
+            <select id="apiFormat">
+              <option value="openai">OpenAI 兼容（NewAPI / OneAPI / CLIProxy / 通用反代）</option>
+              <option value="anthropic">Anthropic 兼容（/v1/messages）</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="apiBaseUrl">反代请求地址（Base URL）</label>
+            <input
+              type="url"
+              id="apiBaseUrl"
+              placeholder="例如：https://your-proxy.example.com/v1 或 http://127.0.0.1:8317/v1"
+              autocomplete="off"
+            />
+            <div class="field-meta">
+              <span class="endpoint-preview">最终请求：<code id="resolved-endpoint">（请填写地址）</code></span>
+              <label class="inline-check">
+                <input type="checkbox" id="useExactUrl" />
+                使用完整自定义 URL（不自动拼接路径）
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="apiKey">API Key</label>
+            <div class="input-group">
+              <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+              <button type="button" id="btn-toggle-key" class="btn btn-ghost">显示</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="model">模型名称</label>
+            <div class="input-group">
+              <input
+                type="text"
+                id="model"
+                placeholder="例如：gpt-4o-mini / gemini-2.5-flash / deepseek-chat"
+                autocomplete="off"
+              />
+              <button type="button" id="btn-fetch-models" class="btn">拉取模型列表</button>
+            </div>
+            <div id="models-picker-wrap" class="models-picker hidden">
+              <select id="models-select"></select>
+              <span id="models-count" class="muted-text"></span>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" id="btn-test" class="btn">测试连通性</button>
+            <div id="test-result" class="test-result" aria-live="polite"></div>
+          </div>
+
+          <details class="advanced-box">
+            <summary>高级请求参数（提示词、温度、超时与自定义 Header）</summary>
+            <div class="advanced-inner">
+              <div class="form-two-col">
+                <div class="form-row">
+                  <label for="temperature">Temperature</label>
+                  <input type="number" id="temperature" min="0" max="1.5" step="0.1" />
+                </div>
+                <div class="form-row">
+                  <label for="timeoutSec">超时（秒）</label>
+                  <input type="number" id="timeoutSec" min="10" max="300" step="5" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="systemPrompt">系统提示词</label>
+                <textarea id="systemPrompt" rows="3"></textarea>
+              </div>
+              <div class="form-row">
+                <label for="customHeadersJson">额外请求头 JSON（可选）</label>
+                <textarea id="customHeadersJson" rows="2" placeholder='例如：{"X-Title": "Thunderbird"}'></textarea>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>翻译风格与缓存</h2>
+          </div>
+
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="displayMode">默认视图</label>
+              <select id="displayMode">
+                <option value="bilingual">无框双语对照（原文淡灰 + 中文主墨）</option>
+                <option value="translated">仅看中文（原生中文阅读体验）</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="bilingualStyle">双语排版样式</label>
+              <select id="bilingualStyle">
+                <option value="editorial">极简印刷（零边框，字色对比）</option>
+                <option value="hairline">左侧极细线（Notion / Linear 风格）</option>
+                <option value="underline">轻虚线下划（沉浸式翻译风格）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="targetLanguage">目标语言</label>
+            <input type="text" id="targetLanguage" placeholder="简体中文" />
+          </div>
+
+          <div class="switch-list">
+            <label class="switch-item">
+              <input type="checkbox" id="translateSubject" />
+              <span>同时翻译邮件主题（印刷级大标题样式展示在顶部）</span>
+            </label>
+            <label class="switch-item">
+              <input type="checkbox" id="skipMostlyChinese" />
+              <span>纯中文邮件自动跳过（节省 Token，可点“仍然翻译”）</span>
+            </label>
+            <label class="switch-item">
+              <input type="checkbox" id="enableCache" />
+              <span>启用本地缓存（重复打开 0 延迟、0 Token）</span>
+            </label>
+          </div>
+
+          <div class="cache-bar">
+            <span class="muted-text">本地已缓存：<strong id="cache-count">0</strong> 封邮件</span>
+            <button type="button" id="btn-clear-cache" class="btn btn-sm">清空缓存</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Editorial Typography & Live Preview -->
+      <div class="col-side">
+        <section class="card">
+          <div class="card-head">
+            <h2>右侧邮件自动精排</h2>
+            <p class="card-desc">无需点翻译，打开任意纯文本、Outlook / Gmail 学术与工作邮件即自动重排为现代阅读栏。</p>
+          </div>
+
+          <div class="switch-list">
+            <label class="switch-item">
+              <input type="checkbox" id="readerEnabled" />
+              <span>打开邮件自动精排（默认开启）</span>
+            </label>
+            <label class="switch-item">
+              <input type="checkbox" id="smartPlainFormatting" />
+              <span>纯文本语义优化（长 URL 胶囊化、代码标识高亮、落款分段）</span>
+            </label>
+            <label class="switch-item">
+              <input type="checkbox" id="showInlineToolbar" />
+              <span>在正文顶部显示极简快捷条（Alt+T 翻译 / Alt+R 精排）</span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>阅读主题</label>
+            <div class="theme-grid">
+              <label class="theme-option">
+                <input type="radio" name="readerTheme" value="editorial" />
+                <span class="theme-swatch swatch-editorial"></span>
+                <span class="theme-name">精简白纸</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="readerTheme" value="canvas" />
+                <span class="theme-swatch swatch-canvas"></span>
+                <span class="theme-name">浮雕画布</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="readerTheme" value="paper" />
+                <span class="theme-swatch swatch-paper"></span>
+                <span class="theme-name">书卷暖纸</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="readerTheme" value="dark" />
+                <span class="theme-swatch swatch-dark"></span>
+                <span class="theme-name">静谧暗夜</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>正文字号</span>
+                <strong id="val-fontSize">15.5px</strong>
+              </div>
+              <input type="range" id="readerFontSize" min="13.5" max="18" step="0.5" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>行高节奏</span>
+                <strong id="val-lineHeight">1.72</strong>
+              </div>
+              <input type="range" id="readerLineHeight" min="1.5" max="1.95" step="0.02" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>最佳阅读栏宽（60–75 字符）</span>
+                <strong id="val-maxWidth">700px</strong>
+              </div>
+              <input type="range" id="readerMaxWidth" min="600" max="860" step="20" />
+            </div>
+          </div>
+
+          <!-- Live Editorial Preview -->
+          <div class="preview-block">
+            <div class="preview-header">
+              <span>实时精排预览</span>
+              <span class="muted-text">零框套框 · 印刷级双语对比</span>
+            </div>
+            <div id="live-preview-canvas" class="preview-canvas theme-editorial bistyle-editorial">
+              <div id="live-preview-card" class="preview-card">
+                <div class="pv-subject">
+                  <div class="pv-subject-eyebrow">译文主题</div>
+                  <div class="pv-subject-text">项目季度评审——请于本月底前反馈修改意见</div>
+                </div>
+                <p class="pv-orig">We have prepared the revised draft of <em>"Q4 Architecture & Performance Review"</em> for your feedback.</p>
+                <div class="pv-trans">我们已完成《Q4 架构与性能评审》修订稿，期待您的审阅与建议。</div>
+                <p class="pv-orig">Please submit your comments by <strong>Friday, 5:00 PM</strong> via <span class="pv-chip">github.com/…/review ↗</span>.</p>
+                <div class="pv-trans">请于本周五 17:00 前通过上述链接提交您的修改意见。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

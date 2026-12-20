@@ -1,0 +1,992 @@
+/* 悦读译 v2 - Editorial Email Typography & Minimalist Bilingual Reader
+   Inspired by Linear, Notion Mail, Superhuman, Apple Mail & Readwise Reader */
+
+:root {
+  --tbr-font-sans: "Inter", "Segoe UI Variable Text", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --tbr-font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, monospace;
+  --tbr-font-size: 15.5px;
+  --tbr-line-height: 1.72;
+  --tbr-max-width: 700px;
+
+  /* Default: Editorial (Apple Mail / Notion Mail pure white paper) */
+  --tbr-canvas-bg: #ffffff;
+  --tbr-surface-bg: #ffffff;
+  --tbr-surface-border: transparent;
+  --tbr-surface-shadow: none;
+  --tbr-hairline: rgba(15, 23, 42, 0.08);
+  --tbr-hairline-strong: rgba(15, 23, 42, 0.14);
+
+  --tbr-ink-primary: #111827;
+  --tbr-ink-secondary: #525866;
+  --tbr-ink-muted: #717684;
+  --tbr-ink-faint: #98a0ae;
+
+  --tbr-link: #1d4ed8;
+  --tbr-link-bg: rgba(37, 99, 235, 0.055);
+  --tbr-link-border: rgba(37, 99, 235, 0.16);
+  --tbr-link-bg-hover: rgba(37, 99, 235, 0.11);
+
+  --tbr-token-bg: #f4f5f7;
+  --tbr-token-border: rgba(15, 23, 42, 0.09);
+  --tbr-token-ink: #1f2937;
+
+  --tbr-quote-border: rgba(15, 23, 42, 0.16);
+  --tbr-code-bg: #f6f7f9;
+
+  --tbr-btn-bg: rgba(15, 23, 42, 0.045);
+  --tbr-btn-bg-hover: rgba(15, 23, 42, 0.085);
+  --tbr-cta-bg: #18181b;
+  --tbr-cta-ink: #ffffff;
+  --tbr-cta-hover: #27272a;
+  --tbr-seg-bg: rgba(15, 23, 42, 0.05);
+  --tbr-seg-active-bg: #ffffff;
+  --tbr-seg-active-shadow: 0 1px 2px rgba(15, 23, 42, 0.09);
+
+  --tbr-trans-hairline: rgba(15, 23, 42, 0.22);
+  --tbr-trans-underline: rgba(37, 99, 235, 0.34);
+}
+
+/* Theme 2: Canvas Sheet (Craft / Arc soft alabaster backdrop + hairline paper sheet) */
+html.tbr-theme-canvas {
+  --tbr-canvas-bg: #f6f6f4;
+  --tbr-surface-bg: #ffffff;
+  --tbr-surface-border: rgba(15, 23, 42, 0.075);
+  --tbr-surface-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px rgba(15, 23, 42, 0.025);
+}
+
+/* Theme 3: Readwise Warm Paper */
+html.tbr-theme-paper {
+  --tbr-canvas-bg: #f6f2ea;
+  --tbr-surface-bg: #fbf9f4;
+  --tbr-surface-border: rgba(92, 72, 46, 0.1);
+  --tbr-surface-shadow: 0 1px 3px rgba(68, 52, 32, 0.035);
+  --tbr-hairline: rgba(92, 72, 46, 0.1);
+  --tbr-hairline-strong: rgba(92, 72, 46, 0.18);
+
+  --tbr-ink-primary: #26221d;
+  --tbr-ink-secondary: #5c5347;
+  --tbr-ink-muted: #7c7163;
+  --tbr-ink-faint: #9f9486;
+
+  --tbr-link: #92400e;
+  --tbr-link-bg: rgba(146, 64, 14, 0.06);
+  --tbr-link-border: rgba(146, 64, 14, 0.18);
+  --tbr-link-bg-hover: rgba(146, 64, 14, 0.12);
+
+  --tbr-token-bg: #f2ece1;
+  --tbr-token-border: rgba(92, 72, 46, 0.13);
+  --tbr-token-ink: #362f27;
+
+  --tbr-quote-border: rgba(92, 72, 46, 0.24);
+  --tbr-code-bg: #f3ede2;
+  --tbr-cta-bg: #292524;
+  --tbr-cta-ink: #fafaf9;
+  --tbr-cta-hover: #44403c;
+  --tbr-seg-bg: rgba(92, 72, 46, 0.075);
+  --tbr-seg-active-bg: #fffdf9;
+  --tbr-trans-hairline: rgba(146, 64, 14, 0.34);
+  --tbr-trans-underline: rgba(146, 64, 14, 0.38);
+}
+
+/* Theme 4: Linear Dark (WCAG AA compliant low-glare charcoal) */
+html.tbr-theme-dark {
+  --tbr-canvas-bg: #111317;
+  --tbr-surface-bg: #15181e;
+  --tbr-surface-border: rgba(255, 255, 255, 0.07);
+  --tbr-surface-shadow: none;
+  --tbr-hairline: rgba(255, 255, 255, 0.08);
+  --tbr-hairline-strong: rgba(255, 255, 255, 0.14);
+
+  --tbr-ink-primary: #eceef2;
+  --tbr-ink-secondary: #9ca3b0;
+  --tbr-ink-muted: #7d8594;
+  --tbr-ink-faint: #626a79;
+
+  --tbr-link: #7cb3ff;
+  --tbr-link-bg: rgba(124, 179, 255, 0.1);
+  --tbr-link-border: rgba(124, 179, 255, 0.22);
+  --tbr-link-bg-hover: rgba(124, 179, 255, 0.18);
+
+  --tbr-token-bg: rgba(255, 255, 255, 0.06);
+  --tbr-token-border: rgba(255, 255, 255, 0.11);
+  --tbr-token-ink: #e2e6ee;
+
+  --tbr-quote-border: rgba(255, 255, 255, 0.18);
+  --tbr-code-bg: rgba(255, 255, 255, 0.045);
+
+  --tbr-btn-bg: rgba(255, 255, 255, 0.06);
+  --tbr-btn-bg-hover: rgba(255, 255, 255, 0.11);
+  --tbr-cta-bg: #eceef2;
+  --tbr-cta-ink: #111317;
+  --tbr-cta-hover: #ffffff;
+  --tbr-seg-bg: rgba(255, 255, 255, 0.065);
+  --tbr-seg-active-bg: #232832;
+  --tbr-seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+  --tbr-trans-hairline: rgba(124, 179, 255, 0.38);
+  --tbr-trans-underline: rgba(124, 179, 255, 0.42);
+}
+
+/* ================================
+   Whisper-Quiet Command Strip
+   ================================ */
+#tbr-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2147483000;
+  width: 100%;
+  background: var(--tbr-canvas-bg);
+  font-family: var(--tbr-font-sans) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  color: var(--tbr-ink-muted) !important;
+  box-sizing: border-box !important;
+  user-select: none;
+}
+
+html.tbr-mode-rich #tbr-toolbar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+#tbr-toolbar.tbr-hidden {
+  display: none !important;
+}
+
+.tbr-tb-inner {
+  max-width: var(--tbr-max-width);
+  margin: 0 auto;
+  padding: 9px 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--tbr-hairline);
+  box-sizing: border-box;
+}
+
+html.tbr-theme-canvas .tbr-tb-inner,
+html.tbr-theme-paper .tbr-tb-inner,
+html.tbr-theme-dark .tbr-tb-inner {
+  max-width: calc(var(--tbr-max-width) + 72px);
+  padding: 9px 18px 8px;
+  border-bottom-color: transparent;
+}
+
+html.tbr-mode-rich .tbr-tb-inner {
+  max-width: 900px;
+  padding: 7px 16px;
+  border-bottom: none;
+}
+
+#tbr-toolbar * {
+  box-sizing: border-box;
+  font-family: var(--tbr-font-sans);
+}
+
+.tbr-tb-left,
+.tbr-tb-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tbr-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tbr-ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+}
+
+.tbr-ghost-btn:hover {
+  background: var(--tbr-btn-bg);
+  color: var(--tbr-ink-primary);
+}
+
+.tbr-ghost-btn.is-on {
+  color: var(--tbr-ink-secondary);
+}
+
+.tbr-meta-label {
+  font-size: 11.5px;
+  color: var(--tbr-ink-faint);
+  padding: 0 4px;
+}
+
+.tbr-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border: none;
+  border-radius: 6px;
+  background: var(--tbr-cta-bg);
+  color: var(--tbr-cta-ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.14s ease, opacity 0.14s ease;
+  white-space: nowrap;
+}
+
+.tbr-cta-btn:hover {
+  background: var(--tbr-cta-hover);
+}
+
+.tbr-cta-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.tbr-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tbr-ink-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.tbr-icon-btn:hover {
+  background: var(--tbr-btn-bg);
+  color: var(--tbr-ink-primary);
+}
+
+.tbr-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--tbr-seg-bg);
+  gap: 1px;
+}
+
+.tbr-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--tbr-ink-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.tbr-seg-btn:hover {
+  color: var(--tbr-ink-primary);
+}
+
+.tbr-seg-btn.is-active {
+  background: var(--tbr-seg-active-bg);
+  color: var(--tbr-ink-primary);
+  box-shadow: var(--tbr-seg-active-shadow);
+  font-weight: 600;
+}
+
+.tbr-status-text {
+  font-size: 12px;
+  color: var(--tbr-ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.tbr-spinner {
+  width: 11px;
+  height: 11px;
+  border: 1.75px solid var(--tbr-hairline-strong);
+  border-top-color: var(--tbr-ink-primary);
+  border-radius: 50%;
+  animation: tbr-spin 0.72s linear infinite;
+  display: inline-block;
+}
+
+@keyframes tbr-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Quiet Notice / Error Banner */
+#tbr-banner {
+  margin: 12px auto 0;
+  max-width: var(--tbr-max-width);
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-family: var(--tbr-font-sans) !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+#tbr-banner.tbr-banner-error {
+  background: rgba(220, 38, 38, 0.07);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+  color: #b91c1c;
+}
+
+html.tbr-theme-dark #tbr-banner.tbr-banner-error {
+  color: #fca5a5;
+}
+
+#tbr-banner.tbr-banner-info {
+  background: var(--tbr-btn-bg);
+  border: 1px solid var(--tbr-hairline-strong);
+  color: var(--tbr-ink-secondary);
+}
+
+#tbr-banner .tbr-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ================================
+   Editorial Translated Subject Headline
+   (NO purple box — pure typography!)
+   ================================ */
+#tbr-subject-bar {
+  margin: 0 0 22px 0;
+  padding: 0 0 16px 0;
+  border-bottom: 1px solid var(--tbr-hairline);
+  font-family: var(--tbr-font-sans) !important;
+  box-sizing: border-box;
+}
+
+.tbr-subject-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--tbr-ink-faint) !important;
+  letter-spacing: 0.05em;
+  line-height: 1.3 !important;
+  margin-bottom: 6px;
+}
+
+.tbr-subject-text {
+  font-size: 20px !important;
+  font-weight: 680 !important;
+  line-height: 1.34 !important;
+  letter-spacing: -0.02em;
+  color: var(--tbr-ink-primary) !important;
+  text-wrap: balance;
+}
+
+html.tbr-mode-rich #tbr-subject-bar {
+  max-width: 780px;
+  margin: 16px auto 8px;
+  padding: 0 16px 14px;
+}
+
+/* ================================
+   Reading Surface: Editorial / Canvas / Paper / Dark
+   ================================ */
+html.tbr-enhanced.tbr-mode-plain,
+html.tbr-enhanced.tbr-mode-simple {
+  background: var(--tbr-canvas-bg) !important;
+  min-height: 100%;
+}
+
+html.tbr-enhanced.tbr-mode-plain body,
+html.tbr-enhanced.tbr-mode-simple body {
+  margin: 0 !important;
+  padding: 0 0 48px 0 !important;
+  background: var(--tbr-canvas-bg) !important;
+  color: var(--tbr-ink-primary) !important;
+  font-family: var(--tbr-font-sans) !important;
+  font-size: var(--tbr-font-size) !important;
+  line-height: var(--tbr-line-height) !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tbr-reader-shell {
+  padding: 24px 28px 36px;
+  box-sizing: border-box;
+}
+
+html.tbr-theme-canvas .tbr-reader-shell,
+html.tbr-theme-paper .tbr-reader-shell,
+html.tbr-theme-dark .tbr-reader-shell {
+  padding: 14px 24px 40px;
+}
+
+.tbr-reader-card {
+  max-width: var(--tbr-max-width);
+  margin: 0 auto;
+  padding: 4px 4px;
+  background: var(--tbr-surface-bg);
+  border: 1px solid var(--tbr-surface-border);
+  border-radius: 0;
+  box-shadow: var(--tbr-surface-shadow);
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+html.tbr-theme-canvas .tbr-reader-card,
+html.tbr-theme-paper .tbr-reader-card,
+html.tbr-theme-dark .tbr-reader-card {
+  max-width: calc(var(--tbr-max-width) + 72px);
+  padding: 34px 38px 38px;
+  border-radius: 12px;
+}
+
+@media (max-width: 680px) {
+  .tbr-reader-shell {
+    padding: 14px 16px 28px;
+  }
+  html.tbr-theme-canvas .tbr-reader-card,
+  html.tbr-theme-paper .tbr-reader-card,
+  html.tbr-theme-dark .tbr-reader-card {
+    padding: 22px 20px 26px;
+    border-radius: 10px;
+  }
+}
+
+/* ================================
+   Plain-Text Semantic Editorial Typography
+   ================================ */
+.tbr-plain-doc {
+  font-family: var(--tbr-font-sans) !important;
+  font-size: var(--tbr-font-size) !important;
+  line-height: var(--tbr-line-height) !important;
+  color: var(--tbr-ink-primary) !important;
+}
+
+.tbr-plain-para {
+  margin: 0 0 1.05em 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.tbr-plain-para:last-child {
+  margin-bottom: 0;
+}
+
+.tbr-plain-greeting {
+  color: var(--tbr-ink-primary);
+  margin-bottom: 1.15em;
+}
+
+/* Closing sign-off block (Thanks, / Best regards, / Signature) */
+.tbr-plain-closing {
+  margin-top: 1.75em;
+  padding-top: 1.1em;
+  position: relative;
+  color: var(--tbr-ink-secondary);
+  font-size: 0.94em;
+  line-height: 1.65;
+}
+
+.tbr-plain-closing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 1px;
+  background: var(--tbr-hairline-strong);
+}
+
+/* Semantic Micro-Tokens: @mentions, "CODEARTS", compact URL chips */
+.tbr-mention {
+  font-weight: 550;
+  color: var(--tbr-ink-primary);
+}
+
+.tbr-inline-token {
+  display: inline;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: var(--tbr-token-bg);
+  border: 1px solid var(--tbr-token-border);
+  font-family: var(--tbr-font-mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--tbr-token-ink);
+  letter-spacing: -0.01em;
+}
+
+a.tbr-link-chip {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px 2px !important;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: var(--tbr-link-bg) !important;
+  border: 1px solid var(--tbr-link-border) !important;
+  color: var(--tbr-link) !important;
+  font-size: 0.88em;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none !important;
+  vertical-align: baseline;
+  max-width: 100%;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+a.tbr-link-chip:hover {
+  background: var(--tbr-link-bg-hover) !important;
+  text-decoration: none !important;
+}
+
+.tbr-link-chip-arrow {
+  font-size: 0.82em;
+  opacity: 0.65;
+}
+
+.tbr-plain-code {
+  margin: 1em 0 1.2em 0;
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: var(--tbr-code-bg);
+  border: 1px solid var(--tbr-hairline);
+  font-family: var(--tbr-font-mono);
+  font-size: 0.86em;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  color: var(--tbr-ink-primary);
+}
+
+.tbr-plain-sep {
+  border: none;
+  border-top: 1px solid var(--tbr-hairline);
+  margin: 1.5em 0;
+}
+
+.tbr-plain-doc .moz-txt-sig,
+.tbr-reader-card .moz-txt-sig {
+  margin-top: 1.6em;
+  padding-top: 1em;
+  border-top: 1px solid var(--tbr-hairline);
+  color: var(--tbr-ink-muted) !important;
+  font-size: 0.88em !important;
+}
+
+html.tbr-enhanced.tbr-mode-plain .moz-text-plain,
+html.tbr-enhanced.tbr-mode-plain .moz-text-flowed {
+  font-family: var(--tbr-font-sans) !important;
+  font-size: var(--tbr-font-size) !important;
+  line-height: var(--tbr-line-height) !important;
+  color: var(--tbr-ink-primary) !important;
+}
+
+/* Simple / Prose HTML Typography (Overrides Outlook MsoNormal / Gmail inline Times New Roman!) */
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card,
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card p,
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card div:not([data-tbr-ui]):not([data-tbr-ui] *):not(.tbr-trans-block):not(.tbr-plain-code),
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card span:not([data-tbr-ui] *):not(.tbr-inline-token):not(.tbr-link-chip-arrow),
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card li,
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card font {
+  font-family: var(--tbr-font-sans) !important;
+  font-size: var(--tbr-font-size) !important;
+  line-height: var(--tbr-line-height) !important;
+  color: var(--tbr-ink-primary) !important;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card p {
+  margin: 0 0 1.05em 0 !important;
+  text-wrap: pretty;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card p:last-child {
+  margin-bottom: 0 !important;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card strong,
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card b {
+  font-weight: 620 !important;
+  color: var(--tbr-ink-primary) !important;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card em,
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card i {
+  font-style: italic !important;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-empty-spacer {
+  display: none !important;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card .tbr-prose-closing {
+  margin-top: 1.7em !important;
+  padding-top: 1.05em !important;
+  position: relative;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card .tbr-prose-closing,
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card .tbr-prose-closing span {
+  color: var(--tbr-ink-secondary) !important;
+  font-size: 0.94em !important;
+  line-height: 1.64 !important;
+}
+
+html.tbr-enhanced.tbr-mode-simple .tbr-reader-card .tbr-prose-closing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 1px;
+  background: var(--tbr-hairline-strong);
+}
+
+/* Keep bilingual Gestalt tight pairing & dual-tone ink over Outlook MsoNormal inline spans */
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card p.tbr-has-trans,
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card .tbr-has-trans {
+  margin-bottom: 5px !important;
+  color: var(--tbr-ink-muted) !important;
+  font-size: 0.89em !important;
+  line-height: 1.56 !important;
+}
+
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card .tbr-has-trans span,
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card .tbr-has-trans font,
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card .tbr-has-trans b,
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card .tbr-has-trans strong,
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card .tbr-has-trans i,
+html.tbr-enhanced.tbr-mode-simple.tbr-view-bilingual .tbr-reader-card .tbr-has-trans em {
+  color: var(--tbr-ink-muted) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+html.tbr-enhanced .tbr-reader-card h1,
+html.tbr-enhanced .tbr-reader-card h2,
+html.tbr-enhanced .tbr-reader-card h3,
+html.tbr-enhanced .tbr-reader-card h4 {
+  color: var(--tbr-ink-primary) !important;
+  font-family: var(--tbr-font-sans) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em;
+  line-height: 1.36 !important;
+  margin: 1.35em 0 0.55em 0 !important;
+}
+
+html.tbr-enhanced .tbr-reader-card h1 { font-size: 1.36em; }
+html.tbr-enhanced .tbr-reader-card h2 { font-size: 1.2em; }
+html.tbr-enhanced .tbr-reader-card h3 { font-size: 1.08em; }
+
+html.tbr-enhanced .tbr-reader-card a:not(.tbr-link-chip) {
+  color: var(--tbr-link);
+  text-decoration: underline;
+  text-decoration-color: var(--tbr-link-border);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.25px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+html.tbr-enhanced .tbr-reader-card a:not(.tbr-link-chip):hover {
+  text-decoration-color: currentColor;
+}
+
+html.tbr-enhanced .tbr-reader-card blockquote {
+  margin: 1.15em 0 !important;
+  padding: 2px 0 2px 14px !important;
+  border-left: 2px solid var(--tbr-quote-border) !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  color: var(--tbr-ink-muted) !important;
+  font-size: 0.93em !important;
+}
+
+/* Collapsible Quote Toggle */
+.tbr-quote-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--tbr-hairline-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tbr-ink-muted);
+  font-family: var(--tbr-font-sans);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.tbr-quote-toggle:hover {
+  background: var(--tbr-btn-bg);
+  color: var(--tbr-ink-primary);
+}
+
+.tbr-quote-collapsed {
+  display: none !important;
+}
+
+html.tbr-enhanced .tbr-reader-card ul,
+html.tbr-enhanced .tbr-reader-card ol {
+  margin: 0.6em 0 1.05em 0;
+  padding-left: 1.5em;
+}
+
+html.tbr-enhanced .tbr-reader-card li {
+  margin-bottom: 0.42em;
+}
+
+html.tbr-enhanced .tbr-reader-card code {
+  font-family: var(--tbr-font-mono);
+  background: var(--tbr-token-bg);
+  border: 1px solid var(--tbr-token-border);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.87em;
+}
+
+html.tbr-enhanced .tbr-reader-card pre {
+  font-family: var(--tbr-font-mono);
+  background: var(--tbr-code-bg);
+  border: 1px solid var(--tbr-hairline);
+  padding: 13px 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.87em;
+}
+
+html.tbr-enhanced .tbr-reader-card pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+html.tbr-enhanced .tbr-reader-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+html.tbr-enhanced .tbr-reader-card hr {
+  border: none;
+  border-top: 1px solid var(--tbr-hairline);
+  margin: 1.5em 0;
+}
+
+/* Rich HTML safety guardrails */
+html.tbr-mode-rich body {
+  margin-top: 0 !important;
+}
+
+html.tbr-mode-rich img {
+  max-width: 100%;
+}
+
+.tbr-raw-backup.tbr-hidden {
+  display: none !important;
+}
+
+/* ================================
+   Minimalist Editorial Bilingual System
+   (Gestalt Proximity + Dual-Tone Ink Hierarchy, ZERO chunky boxes!)
+   ================================ */
+
+/* When bilingual is active, pair original tightly with its translation */
+html.tbr-view-bilingual .tbr-has-trans {
+  margin-bottom: 4px !important;
+  color: var(--tbr-ink-muted) !important;
+  font-size: 0.91em !important;
+  line-height: 1.56 !important;
+}
+
+html.tbr-view-bilingual .tbr-has-trans .tbr-mention {
+  color: var(--tbr-ink-secondary);
+}
+
+html.tbr-view-bilingual .tbr-has-trans a.tbr-link-chip {
+  opacity: 0.86;
+}
+
+/* Translation paragraph — default: pure editorial borderless */
+.tbr-trans-block {
+  display: block;
+  margin: 0 0 1.4em 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--tbr-font-sans) !important;
+  font-size: 1em;
+  line-height: 1.76;
+  color: var(--tbr-ink-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-wrap: pretty;
+  animation: tbr-fade-in 0.16s ease-out;
+}
+
+/* Closing paragraph translation keeps muted secondary tone */
+.tbr-trans-block.tbr-trans-closing {
+  color: var(--tbr-ink-secondary);
+  font-size: 0.94em;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+/* Bilingual Style Variant 2: Subtle Left Hairline (Notion / Linear style) */
+html.tbr-view-bilingual.tbr-bistyle-hairline .tbr-trans-block {
+  padding-left: 11px;
+  border-left: 2px solid var(--tbr-trans-hairline);
+}
+
+/* Bilingual Style Variant 3: Soft Dotted Underline (Immersive Translate signature) */
+html.tbr-view-bilingual.tbr-bistyle-underline .tbr-trans-block {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--tbr-trans-underline);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Inside table cells / list items: tighter vertical spacing */
+td > .tbr-trans-block,
+th > .tbr-trans-block,
+li > .tbr-trans-block {
+  margin: 3px 0 2px 0;
+}
+
+/* Pure Chinese Mode: hide original cleanly, native Chinese reading experience */
+html.tbr-view-translated .tbr-orig-hidden {
+  display: none !important;
+}
+
+html.tbr-view-translated .tbr-trans-block {
+  margin: 0 0 1.08em 0;
+  padding: 0 !important;
+  border: none !important;
+  text-decoration: none !important;
+  color: var(--tbr-ink-primary);
+  font-size: 1em;
+}
+
+html.tbr-view-translated .tbr-trans-block.tbr-trans-closing {
+  margin-top: 1.75em;
+  padding-top: 1.1em !important;
+  position: relative;
+  color: var(--tbr-ink-secondary);
+  font-size: 0.94em;
+}
+
+html.tbr-view-translated .tbr-trans-block.tbr-trans-closing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 1px;
+  background: var(--tbr-hairline-strong);
+}
+
+/* Original-only mode: hide translations completely */
+html.tbr-view-original .tbr-trans-block,
+html.tbr-view-original #tbr-subject-bar {
+  display: none !important;
+}
+
+@keyframes tbr-fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   Selection Translation Popover
+   ================================ */
+#tbr-selection-popover {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483500;
+  width: min(420px, calc(100vw - 40px));
+  max-height: 55vh;
+  overflow-y: auto;
+  background: var(--tbr-surface-bg);
+  border: 1px solid var(--tbr-hairline-strong);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  font-family: var(--tbr-font-sans) !important;
+  color: var(--tbr-ink-primary);
+  padding: 13px 15px;
+  box-sizing: border-box;
+  animation: tbr-fade-in 0.16s ease-out;
+}
+
+.tbr-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--tbr-ink-muted);
+}
+
+.tbr-pop-close {
+  border: none;
+  background: transparent;
+  color: var(--tbr-ink-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.tbr-pop-close:hover {
+  color: var(--tbr-ink-primary);
+}
+
+.tbr-pop-orig {
+  font-size: 12.5px;
+  color: var(--tbr-ink-muted);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--tbr-hairline);
+  max-height: 78px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.tbr-pop-result {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--tbr-ink-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
