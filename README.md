@@ -1,4 +1,4 @@
-# 悦读译 · Thunderbird 邮件自动精排与反代大模型翻译
+# 悦读译 · Thunderbird 邮件自动精排与大模型翻译
 
 一款专为 Mozilla Thunderbird（128+ / 162+）设计的原生 MailExtension：
 
