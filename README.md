@@ -1,3 +1,5 @@
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 # 悦读译 · Thunderbird 邮件自动精排与大模型翻译
 
 一款专为 Mozilla Thunderbird（128+ / 162+）设计的原生 MailExtension：
